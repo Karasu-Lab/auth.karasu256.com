@@ -208,8 +208,8 @@ importers:
         specifier: 0.1.0-80684cd
         version: 0.1.0-80684cd
       '@karasu-lab/ui':
-        specifier: 0.1.0-cff91d7
-        version: 0.1.0-cff91d7(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
+        specifier: 0.1.0-8ae202e
+        version: 0.1.0-8ae202e(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)
       '@karasu-lab/utils':
         specifier: 0.1.0-de578b8
         version: 0.1.0-de578b8(@better-auth/core@1.7.25(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.5(zod@4.6.7))(jose@6.2.14)(kysely@0.29.7)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@karasu-lab/api-permissions@0.1.0-4efb331)(better-call@1.4.5(zod@4.6.7))(nanostores@1.5.5)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.0(@types/node@26.6.6)(vite@7.3.7(@types/node@26.6.6)(jiti@2.7.0)(lightningcss@1.33.0)(terser@5.46.0)(yaml@2.9.1)))
@@ -1328,8 +1328,8 @@ packages:
   '@karasu-lab/types@0.1.0-80684cd':
     resolution: {integrity: sha512-xSeug6wB234+0U0vHOF3Hq/tC4gz+a58vIAUGazJjxnR/47me9fgVMNv3sAENxY++ORB1hWyVsBtdU2H7zCkgQ==, tarball: https://npm.pkg.github.com/download/@karasu-lab/types/0.1.0-80684cd/501b3544b685b602e86023746fe6bc6221751489}
 
-  '@karasu-lab/ui@0.1.0-cff91d7':
-    resolution: {integrity: sha512-8HW2OeLgBMSrs4kusoLHHInQ5y5VMbsPdVz7tbC0vYE1iPWVVxmzfSgtwgOXFdgaNIaDaNlhxkmi4uhy37HVUQ==, tarball: https://npm.pkg.github.com/download/@karasu-lab/ui/0.1.0-cff91d7/ce09bf3055d399ee4769cbd61178a2d8770cd964}
+  '@karasu-lab/ui@0.1.0-8ae202e':
+    resolution: {integrity: sha512-bptpjA78afgIT5CCx8d1HCu1BfLvyT6NzX9K1SZMfPARJDmMIeHiNNDGmX8R62n0b9IkGHm0iYPabALIV5ogOA==, tarball: https://npm.pkg.github.com/download/@karasu-lab/ui/0.1.0-8ae202e/e0c8daa5371e8ef8c47278174a52f7fc253f79bd}
     peerDependencies:
       next: ^15.3.9
       react: ^19.0.0
@@ -5804,7 +5804,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@karasu-lab/ui@0.1.0-cff91d7(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
+  '@karasu-lab/ui@0.1.0-8ae202e(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@playwright/test@1.65.1)(@types/node@26.6.6)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@10.2.2)':
     dependencies:
       '@base-ui/react': 1.9.0(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
