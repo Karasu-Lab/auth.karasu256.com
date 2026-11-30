@@ -281,6 +281,11 @@
     "alreadyVerified": "Your email address is already verified.",
     "signIn": "Go to sign in"
   },
+  "signOutComplete": {
+    "title": "Signed out",
+    "message": "You have been signed out.",
+    "signIn": "Back to sign in"
+  },
   "emailVerifyComplete": {
     "title": "Email address verified",
     "message": "Your email address has been verified.",

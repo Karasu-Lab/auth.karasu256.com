@@ -281,6 +281,11 @@
     "alreadyVerified": "您的邮箱地址已验证。",
     "signIn": "前往登录"
   },
+  "signOutComplete": {
+    "title": "已退出登录",
+    "message": "您已退出登录。",
+    "signIn": "返回登录"
+  },
   "emailVerifyComplete": {
     "title": "邮箱地址已验证",
     "message": "您的邮箱地址已验证。",
