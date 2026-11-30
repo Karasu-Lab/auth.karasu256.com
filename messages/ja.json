@@ -281,6 +281,11 @@
     "alreadyVerified": "メールアドレスは既に確認済みです。",
     "signIn": "サインインに進む"
   },
+  "signOutComplete": {
+    "title": "サインアウトしました",
+    "message": "サインアウトが完了しました。",
+    "signIn": "サインインに戻る"
+  },
   "emailVerifyComplete": {
     "title": "メールアドレスを確認しました",
     "message": "メールアドレスの確認が完了しました。",
