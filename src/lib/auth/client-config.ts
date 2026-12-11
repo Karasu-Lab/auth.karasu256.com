@@ -10,12 +10,7 @@ const clientConfigEnvSchema = z.object({
   TRUSTED_ORIGINS: z
     .string()
     .optional()
-    .transform((value) =>
-      (value ?? '')
-        .split(',')
-        .map((origin) => origin.trim())
-        .filter((origin) => origin.length > 0)
-    )
+    .transform((value) => (value ? (JSON.parse(value) as unknown) : []))
     .pipe(z.array(z.url())),
 });
 
