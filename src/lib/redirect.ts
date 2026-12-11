@@ -1,4 +1,5 @@
 import type { ClientConfig } from '@/lib/auth/client-config';
+import { getEnvironment } from '@/lib/environment';
 
 function matchesOriginPattern(origin: string, pattern: string): boolean {
   if (!pattern.includes('*')) return origin === pattern;
@@ -62,7 +63,7 @@ export function resolveRedirectTo(raw: string | null | undefined, trustedOrigins
 type RedirectConfig = Pick<ClientConfig, 'trustedOrigins' | 'appEnv'>;
 
 export function getTrustedOrigins(config: Pick<ClientConfig, 'trustedOrigins' | 'appEnv'>): readonly string[] | null {
-  return config.appEnv === 'preview' ? null : config.trustedOrigins;
+  return getEnvironment(config.appEnv) === 'preview' ? null : config.trustedOrigins;
 }
 
 export function getRedirectTo(raw: string | null | undefined, config: RedirectConfig): string | null {
