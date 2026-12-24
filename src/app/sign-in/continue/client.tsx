@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { buildUriWithNext } from '@karasu-lab/sdk/uri';
+import { getRedirectTo } from '@/lib/redirect';
 import { Button, CardContent, CardHeader, ConfirmDialog, Container, LoadingView, UserAvatar, toast } from '@karasu-lab/ui';
 import { useSdk } from '@/lib/auth/client';
 import { useEnvironment } from '@/lib/auth/use-environment';
@@ -14,6 +17,8 @@ export function SignInContinueClient() {
     config,
   } = useSdk();
   const { user, isPending } = useUser();
+  const next = useSearchParams().get('next');
+  const redirectTo = getRedirectTo(next, config);
   const isPreview = useEnvironment() === 'preview';
   const [signingOut, setSigningOut] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -52,12 +57,16 @@ export function SignInContinueClient() {
   }
 
   useEffect(() => {
+    if (!isPending && user && redirectTo) {
+      window.location.replace(redirectTo);
+      return;
+    }
     if (!isPreview && config.accountsUrl) {
       window.location.replace(config.accountsUrl);
       return;
     }
-    if (!isPending && !user) window.location.replace('/sign-in');
-  }, [isPreview, config.accountsUrl, isPending, user]);
+    if (!isPending && !user) window.location.replace(next ? buildUriWithNext('/sign-in', next) : '/sign-in');
+  }, [isPreview, config.accountsUrl, isPending, user, next, redirectTo]);
 
   if (!isPreview) return <LoadingView message={t('oauthCallback.redirecting')} />;
   if (isPending || !user) return <LoadingView message={t('oauthCallback.redirecting')} />;
