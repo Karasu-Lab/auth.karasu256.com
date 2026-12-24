@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
 import { Button, CardContent, CardHeader, Container, Input, Label, Spinner, toast } from '@karasu-lab/ui';
+import { buildUriWithNext } from '@karasu-lab/sdk/uri';
 import { providerDefinitions } from '@/components/auth/provider-definitions';
 import { useSdk } from '@/lib/auth/client';
 import { getRedirectTo } from '@/lib/redirect';
@@ -19,7 +20,9 @@ function SignUpCompleteContent() {
   const t = useTranslations();
   const searchParams = useSearchParams();
   const { config } = useSdk();
-  const redirectTo = getRedirectTo(searchParams.get('next'), config);
+  const next = searchParams.get('next');
+  const redirectTo = getRedirectTo(next, config);
+  const signInHref = next ? buildUriWithNext('/sign-in', next) : '/sign-in';
   const [phase, setPhase] = useState<Phase>({ kind: 'loading' });
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -100,7 +103,7 @@ function SignUpCompleteContent() {
       setCancelling(false);
       return;
     }
-    window.location.href = '/sign-in';
+    window.location.href = signInHref;
   }
 
   if (phase.kind === 'loading') {
@@ -130,7 +133,7 @@ function SignUpCompleteContent() {
         <CardHeader className="text-lg font-semibold">{t('signUpComplete.title')}</CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">{t('signUpComplete.message')}</p>
-          <Button type="button" className="w-full" onClick={() => { window.location.href = '/sign-in'; }}>
+          <Button type="button" className="w-full" onClick={() => { window.location.href = signInHref; }}>
             {t('signUpComplete.signIn')}
           </Button>
           <Button type="button" variant="outline" className="w-full" disabled={resending} onClick={() => void handleResend()}>
